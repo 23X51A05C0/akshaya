@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style AI - Premium Fashion Advisor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+
+    <div class="glass-container">
+        <header>
+            <div class="logo">✨ Style AI</div>
+            <p class="subtitle">Your AI-Powered Personal Stylist</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="file-upload-wrapper">
+                <input type="file" id="imageInput" accept="image/*" class="file-input">
+                <label for="imageInput" class="file-label">
+                    <span>📂 Upload Photo</span>
+                </label>
+            </div>
+
+            <select id="genderInput" class="glass-select">
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Non-Binary">Non-Binary</option>
+            </select>
+
+            <button onclick="analyzeStyle()" class="glow-button">Get Recommendations</button>
+        </div>
+
+        <div id="loading" class="loading-spinner" style="display:none;">
+            <div class="spinner"></div>
+            <p>Analyzing skin tone & trends...</p>
+        </div>
+
+        <div id="result" class="glass-card result-box" style="display:none;">
+            <div class="result-header">
+                <h2>Analysis Complete</h2>
+                <div class="skin-tone-badge">
+                    Tone: <span id="skinTone">--</span>
+                </div>
+            </div>
+            <div id="aiAdvice" class="markdown-content"></div>
+        </div>
+    </div>
+    <div class="chat-widget">
+        <button class="chat-toggle" onclick="toggleChat()">
+            💬 Ask AI
+        </button>
+        
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <span>Style Assistant</span>
+                <button class="close-chat" onclick="toggleChat()">×</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    Hello! I see your style profile. Ask me anything about your outfit or colors!
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Ask about shoes, trends..." onkeypress="handleEnter(event)">
+                <button onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

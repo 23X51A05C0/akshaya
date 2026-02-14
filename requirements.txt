@@ -1,0 +1,7 @@
+Flask
+Flask-CORS
+groq
+python-dotenv
+opencv-python
+Pillow
+numpy
